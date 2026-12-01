@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DB_PATH: /app/runtime/moderation.sqlite
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["runtime:/app/runtime"]
+    restart: unless-stopped
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "app/dashboard.py", "--server.address", "0.0.0.0"]
+    environment:
+      API_URL: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on: [api]
+  worker:
+    build: .
+    env_file: .env
+    environment:
+      DB_PATH: /app/runtime/moderation.sqlite
+    command: ["python", "-m", "scripts.worker"]
+    volumes: ["runtime:/app/runtime"]
+    profiles: ["jobs"]
+    restart: unless-stopped
+volumes:
+  runtime:

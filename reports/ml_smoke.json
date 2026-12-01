@@ -1,0 +1,10 @@
+{
+  "purpose": "random tiny model plumbing validation, NOT real moderation evaluation",
+  "training_save_reload": true,
+  "dataset_inference": true,
+  "temperature_fit": true,
+  "evaluation": true,
+  "captum_attribution": true,
+  "onnx_int8_reload": true,
+  "tiny_model_max_label_logit_difference": 0.00580868124961853
+}

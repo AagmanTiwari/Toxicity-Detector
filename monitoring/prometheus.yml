@@ -1,0 +1,12 @@
+# Replace the placeholder key with a dedicated read-only metrics credential at the gateway.
+# This prototype accepts an API key; do not commit the generated file with a real key.
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: moderation
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['api:8000']
+    http_headers:
+      X-API-Key:
+        values: ['REPLACE_WITH_API_KEY']

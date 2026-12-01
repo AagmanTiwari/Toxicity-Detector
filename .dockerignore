@@ -1,0 +1,7 @@
+.env
+.venv
+.git
+runtime
+models
+reports
+__pycache__

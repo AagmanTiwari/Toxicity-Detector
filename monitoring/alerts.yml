@@ -1,0 +1,16 @@
+groups:
+  - name: moderation
+    rules:
+      - alert: ModerationLatencyHigh
+        expr: histogram_quantile(0.95, sum(rate(moderation_inference_seconds_bucket[5m])) by (le)) > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Moderation p95 inference time exceeds 1 second
+      - alert: ModerationReviewShareHigh
+        expr: sum(rate(moderation_predictions_total{decision="REVIEW"}[10m])) / clamp_min(sum(rate(moderation_predictions_total[10m])), 0.001) > 0.8
+        for: 20m
+        annotations:
+          summary: Review share exceeds 80%; inspect policy, traffic mix and model health
+# Demo mode intentionally routes every item to REVIEW; disable this alert for demo.

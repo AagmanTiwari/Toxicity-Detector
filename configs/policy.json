@@ -1,0 +1,15 @@
+{
+  "version": "policy-1",
+  "auto_actions": false,
+  "supported_languages": ["en"],
+  "stage1_safe": 0.08,
+  "stage1_toxic": 0.95,
+  "labels": {
+    "toxicity": {"low": 0.35, "high": 0.90},
+    "insult": {"low": 0.40, "high": 0.92},
+    "threat": {"low": 0.15, "high": 0.85},
+    "identity_attack": {"low": 0.25, "high": 0.95},
+    "obscene": {"low": 0.45, "high": 0.95},
+    "sexual_explicit": {"low": 0.40, "high": 0.95}
+  }
+}
