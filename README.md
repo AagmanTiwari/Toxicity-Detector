@@ -1,8 +1,12 @@
 # 🛡️ Toxicity Detector — AI-Powered Content Moderation & Guardrail System
 
-\<p align="center"> \<b>An intelligent content moderation platform for detecting potentially harmful, abusive, offensive, and threatening text.\</b> \</p>
+**An intelligent content moderation platform for detecting potentially harmful, abusive, offensive, and threatening text.**
 
-\<p align="center"> \<img src="[https://img.shields.io/badge/Python-3.x-blue?logo=python](https://img.shields.io/badge/Python-3.x-blue?logo=python)" /> \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)" /> \<img src="[https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit)" /> \<img src="[https://img.shields.io/badge/Machine%20Learning-NLP-orange](https://img.shields.io/badge/Machine%20Learning-NLP-orange)" /> \<img src="[https://img.shields.io/badge/Status-Development-yellow](https://img.shields.io/badge/Status-Development-yellow)" /> \</p>
+[![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit)](https://streamlit.io/)
+[![Machine Learning](https://img.shields.io/badge/Machine%20Learning-NLP-orange)](https://en.wikipedia.org/wiki/Natural_language_processing)
+[![Status](https://img.shields.io/badge/Status-Development-yellow)]()
 
 ---
 
@@ -14,7 +18,7 @@ The system provides an interactive moderation dashboard and backend API to analy
 
 Rather than treating content moderation as a simple binary classification problem, the platform incorporates a moderation workflow with review decisions, threshold experimentation, explainability, and model evaluation capabilities.
 
-It is designed to demonstrate how NLP and machine learning techniques can support safer digital communities and scalable content moderation systems.
+It demonstrates how Natural Language Processing (NLP) and machine learning techniques can support safer digital communities and scalable content moderation systems.
 
 ## 🎯 Problem Statement
 
@@ -49,7 +53,7 @@ flowchart TD
     C --> D[Text Processing]
     D --> E[Toxicity Classification]
     E --> F[Moderation Policy Engine]
-    F --> G{Decision}
+    F --> G{Moderation Decision}
     G --> H[ALLOW]
     G --> I[REVIEW]
     G --> J[BLOCK]
@@ -167,20 +171,20 @@ Toxicity-Detector/
 
 ## ⚙️ Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/AagmanTiwari/Toxicity-Detector.git
 cd Toxicity-Detector
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it:
+Activate the environment:
 
 **macOS / Linux**
 
@@ -194,14 +198,14 @@ source .venv/bin/activate
 .venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip
 pip install -e ".[dev]"
 ```
 
-### 4. Configure environment variables
+### 4. Configure Environment Variables
 
 ```bash
 cp .env.example .env
@@ -211,13 +215,13 @@ Configure the required environment variables according to your local setup.
 
 Never commit your `.env` file or private credentials.
 
-### 5. Start the backend
+### 5. Start the Backend
 
 ```bash
 uvicorn api.main:app --reload
 ```
 
-### 6. Start the frontend
+### 6. Start the Frontend
 
 Open another terminal and activate the virtual environment.
 
@@ -225,13 +229,11 @@ Open another terminal and activate the virtual environment.
 streamlit run app/dashboard.py
 ```
 
-Open the dashboard:
+Open the application in your browser:
 
-```text
-http://localhost:8501
-```
+**http://localhost:8501**
 
-**Note:** The backend startup command assumes the FastAPI application is exported as `app` from `api.main`. Verify the entry point against the source code if your local configuration differs.
+> **Note:** The backend startup command assumes the FastAPI application is exported as `app` from `api.main`. Verify the entry point against the source code if your local configuration differs.
 
 ## 🧪 Testing
 
@@ -284,11 +286,11 @@ Actual category coverage and model outputs depend on the configured inference im
 
 The system uses three moderation outcomes:
 
-| Decision | Description                                                 |
-| -------- | ----------------------------------------------------------- |
-| ALLOW    | Content can pass moderation                                 |
-| REVIEW   | Content requires human verification                         |
-| BLOCK    | Content should be restricted according to moderation policy |
+| Decision  | Description                                                 |
+| --------- | ----------------------------------------------------------- |
+| 🟢 ALLOW  | Content can pass moderation                                 |
+| 🟡 REVIEW | Content requires human verification                         |
+| 🔴 BLOCK  | Content should be restricted according to moderation policy |
 
 The review workflow helps address ambiguous cases and reduces the risks of relying entirely on automated classification.
 
@@ -329,6 +331,4 @@ Contributions, suggestions, and feedback are welcome!
 
 ---
 
-\<p align="center">
-&#x20; \<b>Building safer digital communities through intelligent content moderation.\</b>
-\</p>
+**Building safer digital communities through intelligent content moderation.**
